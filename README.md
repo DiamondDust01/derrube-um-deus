@@ -1,6 +1,6 @@
-# Derrube um Deus
+# Derrote um Deus
 
-Um herói, uma linhagem e um deus que aprende enquanto luta. Pixel art, visto de cima, para computador, controle e celular.
+Um pilar sustenta o céu, um deus o guarda, e a sua família quer o lugar dele vago. Pixel art vista de cima, para computador, controle e celular, sozinho ou em grupo. Em português, inglês e espanhol.
 
 ![Menu](menu.png)
 
