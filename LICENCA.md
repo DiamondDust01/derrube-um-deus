@@ -26,3 +26,23 @@ redistribute, sell or rehost it; decrypt, decompile or translate its code, by ha
 in whole or in part, to another platform or engine (Roblox, Unity, Godot and others); or reuse its art, music, writing,
 attacks or characters in another project. The five recorded songs (menu, temple, volcano, field and
 red field) follow the terms of the tool or author each one came from.
+
+---
+
+# AMD FidelityFX Super Resolution 1.0
+
+A opção "AMD FSR 1" usa o algoritmo publicado pela AMD, reescrito em GLSL para este jogo. / The "AMD FSR 1" option uses the algorithm published by AMD, rewritten in GLSL for this game.
+
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

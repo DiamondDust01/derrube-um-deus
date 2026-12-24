@@ -1,0 +1,33 @@
+# Refaz as lutas que chegam: as denunciadas, para a lista de aparelhos banidos, e os recordes, para o placar.
+name: juiz
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  issues:
+    types: [opened]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: juiz
+jobs:
+  julga:
+    if: github.event_name != 'issues' || contains(github.event.issue.body, 'PROVA1.')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node juiz/juiz.js
+        env:
+          CHAVE_DO_JUIZ: ${{ secrets.CHAVE_DO_JUIZ }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add banidos.json placar.json juiz/casos.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=juiz -c user.email=juiz@users.noreply.github.com commit -m "Juiz: lista atualizada"
+          git pull --rebase
+          git push
