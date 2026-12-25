@@ -12,30 +12,41 @@ Jogo de ação em pixel art, visto de cima, de uma luta só. Para Windows, com t
 
 ## Como jogar
 
-**O jogo não tem instalador.** Você baixa uma pasta, extrai e abre. Ele ainda não tem launcher para baixar: um `.exe` com o nome deste jogo não saiu daqui.
+O jogo abre pelo **launcher**, um programa pequeno que baixa o jogo e o mantém atualizado. Você precisa de Windows 10 ou 11 (64 bits), internet na primeira vez e uns 60 MB livres.
 
-Você precisa de Windows 10 ou 11, do Chrome ou do Edge, e de uns 60 MB livres.
+### **[Baixar o launcher](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Launcher.zip)** (menos de 1 MB)
 
-1. No alto desta página, clique no botão verde **Code** e depois em **Download ZIP**.
-2. Na pasta Downloads, clique no ZIP com o botão direito e escolha **Extrair Tudo**. Este passo é obrigatório.
-3. Entre na pasta que apareceu e abra **Jogar.bat**. O jogo abre no seu navegador.
-4. Deixe a janela preta aberta enquanto joga. Para sair, feche as duas.
+1. Na pasta Downloads, clique em `Derrote-um-Deus-Launcher.zip` com o botão direito e escolha **Extrair Tudo**. Este passo é obrigatório.
+2. Guarde a pasta que apareceu onde quiser e abra **Derrote um Deus** dentro dela.
+3. Na primeira vez ele baixa o jogo, uns 53 MB. Espere aparecer *Jogo atualizado*.
+4. Clique em **Jogar**.
+
+Não use o botão verde *Code*: ele baixa os arquivos do jogo sem o launcher.
+
+![Launcher do jogo](imagens/launcher.png)
+
+### O que tem no launcher
+
+- **Jogar:** abre o jogo. Se houver versão nova, o launcher baixa antes, sozinho.
+- **Vídeo:** quadros por segundo, tela cheia, ampliação da imagem e placa de vídeo.
+- **Página do jogo:** abre esta página.
+- **Comentários e bugs:** conta um problema ou uma ideia.
 
 ### Não abriu?
 
 | O que aparece | O que fazer |
 | --- | --- |
-| "Extraia o ZIP inteiro antes de abrir" | O `Jogar.bat` foi aberto de dentro do ZIP. Volte ao passo 2 e abra o da pasta extraída. |
-| O Windows pergunta se você confia no arquivo | É o aviso comum para arquivos da internet. O `Jogar.bat` é um texto: dá para ler no Bloco de Notas antes de decidir. |
-| "A porta já está em uso por outro programa" | Feche outras janelas pretas do jogo e abra de novo. |
-| O navegador diz que não achou a página | A janela preta foi fechada. Abra o `Jogar.bat` de novo. |
+| "Extraia o ZIP inteiro antes de abrir" | O programa foi aberto de dentro do ZIP. Volte ao passo 1 e abra o da pasta extraída. |
+| "O Windows protegeu o computador" | O programa é novo e não tem assinatura digital paga, então o Windows avisa. Confira se você baixou por esta página. Se confiar, clique em *Mais informações* e em *Executar assim mesmo*. |
+| "Falta uma peça do Windows, o WebView2" | É da Microsoft e gratuita. Aceite abrir a página oficial, instale e abra o launcher de novo. |
+| O launcher diz que está sem conexão | Ele tenta de novo sozinho e continua de onde parou. |
 | O antivírus acusa alguma coisa | Não desligue o antivírus. Não abra o arquivo e avise em *Issues*. |
 
-O `Jogar.bat` não instala nada: ele só mostra os arquivos desta pasta para o seu próprio computador. Para tirar o jogo, apague a pasta. Os seus heróis ficam no navegador. Abrir o `index.html` direto não funciona.
+Para tirar o jogo, apague a pasta do launcher e a pasta `%LOCALAPPDATA%\Derrote um Deus`. Os seus heróis ficam nessa segunda pasta e saem junto.
 
-**Para atualizar**, baixe o ZIP de novo e use a pasta nova. Os heróis continuam lá, se você usar o mesmo navegador.
+**Já jogava pelo navegador, com o `Jogar.bat`?** Os heróis não passam sozinhos. No jogo antigo, em *Herdeiros*, use *Copiar código* em cada um. No jogo aberto pelo launcher, use *Importar código*.
 
-**Celular, Mac e Linux:** ainda não há um jeito simples de abrir por aqui. Quem souber pode servir a pasta em `localhost`.
+**Celular, Mac e Linux:** ainda não há versão.
 
 ## O que tem
 
@@ -73,7 +84,7 @@ Todos com a mesma versão do jogo. *Partida aleatória*, no menu, procura sozinh
 
 ## O que sai do seu computador
 
-Sozinho, nada: heróis e configurações ficam no seu navegador. O resto só acontece se você ligar.
+Sozinho, nada: heróis e configurações ficam no seu computador. O launcher baixa o jogo e as atualizações deste endereço no GitHub. O resto só acontece se você ligar.
 
 - **Salas pela internet e partida aleatória:** os aparelhos se acham por pontos de encontro públicos e perguntam o próprio endereço a um servidor da Cloudflare e a um do Google. A luta vai direto de um jogador para o outro, então **quem entra na mesma sala consegue ver o seu endereço IP**.
 - **Trapaça:** se alguém altera uma luta em grupo por fora, a gravação dela vai cifrada, sem nomes, para o juiz automático do jogo. Só o código de um aparelho banido fica guardado aqui, em `banidos.json`.
@@ -82,7 +93,7 @@ Sozinho, nada: heróis e configurações ficam no seu navegador. O resto só aco
 
 ## Achou um erro?
 
-No jogo, em *Extras*, *Comentários e bugs*, conte o que você fazia. Se preferir em público, abra uma *Issue* com o navegador e, se der, uma foto da tela. Se for sobre um banimento por engano, mande também o código do aparelho, que aparece em *Extras*, *Proteção*.
+No jogo, em *Extras*, *Comentários e bugs*, conte o que você fazia. Se preferir em público, abra uma *Issue* e, se der, junte uma foto da tela. Se for sobre um banimento por engano, mande também o código do aparelho, que aparece em *Extras*, *Proteção*.
 
 ## Licença
 
@@ -96,14 +107,17 @@ A pillar holds up the sky, a god guards it, and your family wants his seat empty
 
 > **Warning:** this game has flashes, screen shake and flickering effects. If you are sensitive to light, choose reduced flashes in *Settings* before you fight. They get weaker, but not all of them go away.
 
-**There is no installer.** You download a folder, extract it and open it. There is no launcher to download yet: an `.exe` with this game's name did not come from here. You need Windows 10 or 11, Chrome or Edge, and about 60 MB.
+The game opens through its **launcher**, a small program that downloads the game and keeps it up to date. You need Windows 10 or 11 (64-bit), internet the first time and about 60 MB.
 
-1. At the top of this page, click the green **Code** button, then **Download ZIP**.
-2. In your Downloads folder, right-click the ZIP and choose **Extract All**. This step is required.
-3. Open the new folder and run **Jogar.bat**. The game opens in your browser.
-4. Keep the black window open while you play. The language is in *Configurações* (Settings).
+### **[Download the launcher](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Launcher.zip)** (under 1 MB)
 
-**It didn't open?** If the window says *"Extraia o ZIP inteiro antes de abrir"*, you opened it from inside the ZIP: go back to step 2. If the browser can't find the page, the black window was closed: run `Jogar.bat` again. `Jogar.bat` installs nothing: it is a text file that shows this folder to your own computer only. If your antivirus reports anything, do not turn it off: leave the file closed and open an issue. There is no simple way to play on phones, Mac or Linux from here yet.
+1. In your Downloads folder, right-click `Derrote-um-Deus-Launcher.zip` and choose **Extract All**. This step is required.
+2. Open **Derrote um Deus** inside the new folder.
+3. The first time, it downloads the game (about 53 MB). Then click **Jogar / Play**.
+
+Don't use the green *Code* button: it downloads the game files without the launcher.
+
+**It didn't open?** If it asks you to extract the ZIP, you opened it from inside the ZIP: go back to step 1. If Windows says it *protected your PC*, that is because the program is new and has no paid digital signature: check that you got it from this page and, if you trust it, choose *More info*, then *Run anyway*. If your antivirus reports anything, do not turn it off: leave the file closed and open an issue. There is no phone, Mac or Linux version yet.
 
 **Play with others:** everyone needs the same version. Rooms connect players directly, so **people in your room can see your IP address**. The leaderboard only receives a time if you send it, and then your hero's name, class, level, title and time become public. *Random match* in the menu looks for anyone else who is searching. *Extras*, *Feedback and bugs* sends only what you type, the game version and the language, already encrypted: only the author can open it.
 
