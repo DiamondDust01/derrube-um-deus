@@ -4,7 +4,7 @@
 
 Um pilar sustenta o céu, um deus o guarda, e a sua família quer o lugar dele vago.
 
-Jogo de ação em pixel art, visto de cima, de uma luta só. Para computador, controle e celular, em português, inglês e espanhol. Grátis.
+Jogo de ação em pixel art, visto de cima, de uma luta só. Para Windows, com teclado e mouse ou controle, em português, inglês e espanhol. Grátis.
 
 ![Menu do jogo](imagens/menu.png)
 
@@ -12,14 +12,30 @@ Jogo de ação em pixel art, visto de cima, de uma luta só. Para computador, co
 
 ## Como jogar
 
-1. Aqui em cima, clique em **Code** e depois em **Download ZIP**.
-2. Extraia a pasta inteira. Não abra de dentro do ZIP.
-3. Abra **Jogar.bat**. O jogo abre no seu navegador (use Chrome ou Edge).
-4. Deixe a janela preta aberta enquanto joga e feche quando terminar.
+**O jogo não tem instalador.** Você baixa uma pasta, extrai e abre. Ele ainda não tem launcher para baixar: um `.exe` com o nome deste jogo não saiu daqui.
 
-O `Jogar.bat` não instala nada: ele só lê os arquivos desta pasta e os mostra para o seu próprio computador. É um arquivo de texto, e você pode abri-lo no Bloco de Notas para conferir. O Windows pode perguntar se confia nele, porque veio da internet. Se o seu antivírus acusar algo, não desligue o antivírus: não abra o arquivo e avise em *Issues*.
+Você precisa de Windows 10 ou 11, do Chrome ou do Edge, e de uns 60 MB livres.
 
-Abrir o `index.html` direto não funciona. Fora do Windows, sirva a pasta em `localhost` com o programa que preferir.
+1. No alto desta página, clique no botão verde **Code** e depois em **Download ZIP**.
+2. Na pasta Downloads, clique no ZIP com o botão direito e escolha **Extrair Tudo**. Este passo é obrigatório.
+3. Entre na pasta que apareceu e abra **Jogar.bat**. O jogo abre no seu navegador.
+4. Deixe a janela preta aberta enquanto joga. Para sair, feche as duas.
+
+### Não abriu?
+
+| O que aparece | O que fazer |
+| --- | --- |
+| "Extraia o ZIP inteiro antes de abrir" | O `Jogar.bat` foi aberto de dentro do ZIP. Volte ao passo 2 e abra o da pasta extraída. |
+| O Windows pergunta se você confia no arquivo | É o aviso comum para arquivos da internet. O `Jogar.bat` é um texto: dá para ler no Bloco de Notas antes de decidir. |
+| "A porta já está em uso por outro programa" | Feche outras janelas pretas do jogo e abra de novo. |
+| O navegador diz que não achou a página | A janela preta foi fechada. Abra o `Jogar.bat` de novo. |
+| O antivírus acusa alguma coisa | Não desligue o antivírus. Não abra o arquivo e avise em *Issues*. |
+
+O `Jogar.bat` não instala nada: ele só mostra os arquivos desta pasta para o seu próprio computador. Para tirar o jogo, apague a pasta. Os seus heróis ficam no navegador. Abrir o `index.html` direto não funciona.
+
+**Para atualizar**, baixe o ZIP de novo e use a pasta nova. Os heróis continuam lá, se você usar o mesmo navegador.
+
+**Celular, Mac e Linux:** ainda não há um jeito simples de abrir por aqui. Quem souber pode servir a pasta em `localhost`.
 
 ## O que tem
 
@@ -49,7 +65,7 @@ Abrir o `index.html` direto não funciona. Fora do Windows, sirva a pasta em `lo
 | Golpe final | Shift + botão esquerdo | LB + X |
 | Curar | Shift + F | LB + A |
 
-Dá para trocar os botões em *Configurações*. No celular eles aparecem na tela.
+Dá para trocar os botões em *Configurações*.
 
 ## Jogar com alguém pela internet
 
@@ -76,11 +92,18 @@ No jogo, em *Extras*, *Comentários e bugs*, conte o que você fazia. Se preferi
 
 # Defeat a God
 
-A pillar holds up the sky, a god guards it, and your family wants his seat empty. A free top-down pixel art action game built around a single fight, for computer, gamepad and phone, in English, Portuguese and Spanish.
+A pillar holds up the sky, a god guards it, and your family wants his seat empty. A free top-down pixel art action game built around a single fight, for Windows, with keyboard and mouse or a gamepad, in English, Portuguese and Spanish.
 
 > **Warning:** this game has flashes, screen shake and flickering effects. If you are sensitive to light, choose reduced flashes in *Settings* before you fight. They get weaker, but not all of them go away.
 
-**Play:** click **Code**, then **Download ZIP**. Extract the whole folder, open **Jogar.bat** and leave its black window open while you play. The game opens in your browser (Chrome or Edge). The language is in *Configurações* (Settings). `Jogar.bat` installs nothing: it is a text file that shows this folder to your own computer only. If your antivirus reports anything, do not turn it off: leave the file closed and open an issue.
+**There is no installer.** You download a folder, extract it and open it. There is no launcher to download yet: an `.exe` with this game's name did not come from here. You need Windows 10 or 11, Chrome or Edge, and about 60 MB.
+
+1. At the top of this page, click the green **Code** button, then **Download ZIP**.
+2. In your Downloads folder, right-click the ZIP and choose **Extract All**. This step is required.
+3. Open the new folder and run **Jogar.bat**. The game opens in your browser.
+4. Keep the black window open while you play. The language is in *Configurações* (Settings).
+
+**It didn't open?** If the window says *"Extraia o ZIP inteiro antes de abrir"*, you opened it from inside the ZIP: go back to step 2. If the browser can't find the page, the black window was closed: run `Jogar.bat` again. `Jogar.bat` installs nothing: it is a text file that shows this folder to your own computer only. If your antivirus reports anything, do not turn it off: leave the file closed and open an issue. There is no simple way to play on phones, Mac or Linux from here yet.
 
 **Play with others:** everyone needs the same version. Rooms connect players directly, so **people in your room can see your IP address**. The leaderboard only receives a time if you send it, and then your hero's name, class, level, title and time become public. *Random match* in the menu looks for anyone else who is searching. *Extras*, *Feedback and bugs* sends only what you type, the game version and the language, already encrypted: only the author can open it.
 
