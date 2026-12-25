@@ -3,7 +3,7 @@ rem Derrote um Deus: abre o jogo neste computador. Deixe esta janela aberta enqu
 rem So le os arquivos desta pasta e so atende este computador (localhost). Nao instala nada.
 title Derrote um Deus (deixe aberta enquanto joga)
 cd /d "%~dp0"
-if not exist index.html (echo Extraia o ZIP inteiro antes de abrir. & pause & exit /b 1)
+if not exist index.html (echo. & echo   Extraia o ZIP inteiro antes de abrir. & echo   Voce abriu este arquivo de dentro do ZIP. Feche esta janela, clique no ZIP com o & echo   botao direito, escolha Extrair Tudo e abra o Jogar.bat da pasta que aparecer. & echo. & pause & exit /b 1)
 if "%DUD_PORTA%"=="" set DUD_PORTA=5317
 echo.
 echo   Derrote um Deus
