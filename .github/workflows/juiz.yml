@@ -28,6 +28,6 @@ jobs:
       - run: |
           git add banidos.json placar.json juiz/casos.json comentarios
           git diff --cached --quiet && exit 0
-          git -c user.name=juiz -c user.email=juiz@users.noreply.github.com commit -m "Juiz: lista atualizada"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Juiz: lista atualizada"
           git pull --rebase
           git push
