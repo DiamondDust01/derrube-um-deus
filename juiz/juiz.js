@@ -5,7 +5,7 @@
    etiqueta dela (o quinto campo da linha) em juiz/apagados.json. As regras do jogo vêm cifradas em juiz.bin; a chave é o segredo CHAVE_DO_JUIZ do repositório. */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
-const AQUI = __dirname, RAIZ = path.join(AQUI, '..'), POR_DIA = 20, POR_VEZ = 300, DIA = 864e5, TEMPO = 7 * 6e4;
+const AQUI = __dirname, RAIZ = path.join(AQUI, '..'), POR_DIA = 20, POR_VEZ = 300, DIA = 864e5, TEMPO = 7 * 6e4, POR_CORREIO = 100, TETO_DO_MES = 4e6;
 const le = (f, p) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return p; } };
 
 function abre(segredo) {
@@ -32,13 +32,13 @@ async function dasIssues() { if (!process.env.GITHUB_TOKEN || !process.env.GITHU
 async function responde(n, texto) { await gh(`/issues/${n}/comments`, { method: 'POST', body: JSON.stringify({ body: texto }) }); await gh(`/issues/${n}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) }); }
 
 /** Julga uma lista de envelopes. Muda `casos`, `banidos` e `placar`; devolve o veredito de cada um. `apagados`: etiquetas que não aparecem. */
-async function julga(J, provas, casos, banidos, perdoados, agora, placar, apagados) {
+async function julga(J, provas, casos, banidos, perdoados, agora, placar, apagados, cartas) {
   const r = [], comeco = Date.now(); let feitas = 0;
   for (const t of provas) {
     const h = crypto.createHash('sha256').update(t).digest('hex').slice(0, 24); if (casos.vistos.includes(h)) { r.push('repetida'); continue; }
     if (feitas++ >= POR_VEZ || Date.now() - comeco > TEMPO) { r.push('fica para a próxima'); continue; }
     const limite = Date.now() + 45000; let v = { culpado: false, motivo: 'dados' };
-    try { const p = await J.deslacra(t, J.chave), folga = () => { if (Date.now() > limite) throw new Error('demorou demais'); }; if (p && placar && J.eh(p)) { const q = await J.recorde(p, folga, agora); v = { culpado: false, motivo: q.ok ? J.poe(placar.l[q.lista] || (placar.l[q.lista] = []), q.linha) : 'recorde: ' + q.motivo }; } else if (p) v = await J.julga(p, folga); } catch (e) { v = { culpado: false, motivo: 'dados' }; }
+    try { const p = await J.deslacra(t, J.chave), folga = () => { if (Date.now() > limite) throw new Error('demorou demais'); }; if (ehComentario(p)) { if (cartas && cartas.length < POR_CORREIO) { cartas.push(/PROVA1\.[A-Za-z0-9+/=]+/.exec(t)[0]); v = { culpado: false, motivo: 'comentario' }; } else { r.push('fica para a próxima'); continue; } } else if (p && placar && J.eh(p)) { const q = await J.recorde(p, folga, agora); v = { culpado: false, motivo: q.ok ? J.poe(placar.l[q.lista] || (placar.l[q.lista] = []), q.linha) : 'recorde: ' + q.motivo }; } else if (p) v = await J.julga(p, folga); } catch (e) { v = { culpado: false, motivo: 'dados' }; }
     casos.vistos.push(h); if (casos.vistos.length > 4000) casos.vistos.splice(0, 1000);
     if (v.culpado) { const c = casos.casos[v.id] || (casos.casos[v.id] = { z: v.z, L: [], dia: agora }); if (!c.L.includes(v.L)) c.L.push(v.L); c.z = v.z; }
     r.push(v.culpado ? 'culpado' : v.motivo);
@@ -52,7 +52,14 @@ async function julga(J, provas, casos, banidos, perdoados, agora, placar, apagad
   }
   return r;
 }
-module.exports = { abre, julga, dosReles };
+/** Um comentário de quem joga (js/rede/opiniao.js). O juiz só confere que é um e guarda o envelope fechado, como chegou. */
+const ehComentario = p => Array.isArray(p) && p[0] === 'comentario' && p[1] === 1 && typeof p[3] === 'string' && p[3].length > 0 && p[3].length <= 1500 && JSON.stringify(p).length < 8000;
+/** Um arquivo por mês em comentarios/, uma linha por envelope: comprimido e cifrado. O dono abre com node ferramentas/comentarios.js. */
+function guardaCartas(cartas, agora, pasta) {
+  if (!cartas.length) return; fs.mkdirSync(pasta, { recursive: true }); const f = path.join(pasta, new Date(agora).toISOString().slice(0, 7) + '.txt'), ha = fs.existsSync(f) ? fs.statSync(f).size : 0;
+  if (ha < TETO_DO_MES) fs.appendFileSync(f, cartas.join('\n') + '\n');
+}
+module.exports = { abre, julga, dosReles, guardaCartas };
 if (require.main !== module) return;
 
 (async () => {
@@ -60,8 +67,8 @@ if (require.main !== module) return;
   const J = abre(process.env.CHAVE_DO_JUIZ), fB = path.join(RAIZ, 'banidos.json'), fC = path.join(AQUI, 'casos.json'), agora = Date.now();
   const banidos = le(fB, { v: 1, em: 0, l: [] }), casos = Object.assign({ v: 1, em: 0, vistos: [], casos: {} }, le(fC, {})), perdoados = le(path.join(AQUI, 'perdoados.json'), []), fP = path.join(RAIZ, 'placar.json'), placar = le(fP, { v: 1, em: 0, l: {} }), antes = [JSON.stringify(banidos), JSON.stringify(casos), JSON.stringify(placar.l)];
   const issues = await dasIssues(), reles = process.env.RELES ? process.env.RELES.split(' ') : J.reles, soltas = await dosReles(J, Math.max(agora - 20 * DIA, casos.em - DIA), reles);
-  const r = await julga(J, [...issues.map(x => x.t), ...soltas], casos, banidos, perdoados, agora, placar, le(path.join(AQUI, 'apagados.json'), [])), conta = {}; for (const x of r) conta[x] = (conta[x] || 0) + 1;
-  const FALA = { culpado: 'Prova confirmada: a luta foi alterada nesse aparelho. Obrigado. O banimento vem quando houver duas lutas provadas.', inocente: 'A luta bate com os comandos. Não houve trapaça.', repetida: 'Essa prova já foi julgada.', versao: 'Essa prova é de outra versão do jogo e não pode mais ser refeita.', entrou: 'Luta conferida: o tempo entrou no placar.', somou: 'Luta conferida: o nome entrou na linha do grupo.', pior: 'Luta conferida, mas este aparelho já tem um tempo melhor nessa lista.', fora: 'Luta conferida, mas o tempo não alcança os cem melhores.' };
+  const cartas = [], r = await julga(J, [...issues.map(x => x.t), ...soltas], casos, banidos, perdoados, agora, placar, le(path.join(AQUI, 'apagados.json'), []), cartas), conta = {}; guardaCartas(cartas, agora, path.join(RAIZ, 'comentarios')); for (const x of r) conta[x] = (conta[x] || 0) + 1;
+  const FALA = { comentario: 'Recebido e guardado. Obrigado por ajudar o jogo.', culpado: 'Prova confirmada: a luta foi alterada nesse aparelho. Obrigado. O banimento vem quando houver duas lutas provadas.', inocente: 'A luta bate com os comandos. Não houve trapaça.', repetida: 'Essa prova já foi julgada.', versao: 'Essa prova é de outra versão do jogo e não pode mais ser refeita.', entrou: 'Luta conferida: o tempo entrou no placar.', somou: 'Luta conferida: o nome entrou na linha do grupo.', pior: 'Luta conferida, mas este aparelho já tem um tempo melhor nessa lista.', fora: 'Luta conferida, mas o tempo não alcança os cem melhores.' };
   for (let i = 0; i < issues.length; i++) if (r[i] !== 'fica para a próxima') await responde(issues[i].n, FALA[r[i]] || 'A prova está incompleta ou foi alterada.');
   if (JSON.stringify(casos) !== antes[1] || agora - casos.em > 7 * DIA) { casos.em = agora; fs.writeFileSync(fC, JSON.stringify(casos)); } if (JSON.stringify(banidos) !== antes[0]) fs.writeFileSync(fB, JSON.stringify(banidos));
   if (!placar.em || JSON.stringify(placar.l) !== antes[2]) { placar.em = agora; fs.writeFileSync(fP, JSON.stringify(placar)); }

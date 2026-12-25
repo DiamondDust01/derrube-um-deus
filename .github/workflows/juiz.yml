@@ -1,4 +1,4 @@
-# Refaz as lutas que chegam: as denunciadas, para a lista de aparelhos banidos, e os recordes, para o placar.
+# Refaz as lutas que chegam: as denunciadas, para a lista de aparelhos banidos, e os recordes, para o placar. Guarda, sem abrir, os comentários.
 name: juiz
 on:
   schedule:
@@ -26,7 +26,7 @@ jobs:
           CHAVE_DO_JUIZ: ${{ secrets.CHAVE_DO_JUIZ }}
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
-          git add banidos.json placar.json juiz/casos.json
+          git add banidos.json placar.json juiz/casos.json comentarios
           git diff --cached --quiet && exit 0
           git -c user.name=juiz -c user.email=juiz@users.noreply.github.com commit -m "Juiz: lista atualizada"
           git pull --rebase
