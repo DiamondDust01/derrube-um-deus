@@ -4,24 +4,28 @@
 
 Um pilar sustenta o céu, um deus o guarda, e a sua família quer o lugar dele vago.
 
-Jogo de ação em pixel art, visto de cima, de uma luta só. Para Windows, com teclado e mouse ou controle, em português, inglês e espanhol. Grátis.
+Jogo de ação em pixel art, visto de cima, de uma luta só. Para Windows, Android e Linux, com teclado e mouse, controle ou toque, em português, inglês e espanhol. Grátis.
 
 ![Menu do jogo](imagens/menu.png)
 
 > **Aviso:** o jogo tem clarões, tela tremendo e efeitos que piscam. Se você é sensível à luz, escolha clarões reduzidos em *Configurações* antes de lutar. Eles diminuem, mas não somem todos.
 
-## Como jogar
+## Baixar
 
-O jogo abre pelo **launcher**, um programa pequeno que baixa o jogo e o mantém atualizado. Você precisa de Windows 10 ou 11 (64 bits), internet na primeira vez e uns 60 MB livres.
+| Aparelho | Baixar | Tamanho |
+| --- | --- | --- |
+| **Windows** 10 ou 11 | **[Launcher para Windows](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Launcher.zip)** | menos de 1 MB, e baixa o jogo (53 MB) |
+| **Android** 8 ou mais novo | **[APK para Android](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus.apk)** | 53 MB, já com o jogo |
+| **Linux** | **[Launcher para Linux](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Linux.tar.gz)** | menos de 1 MB, e baixa o jogo (53 MB) |
 
-### **[Baixar o launcher](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Launcher.zip)** (menos de 1 MB)
+Não use o botão verde *Code*: ele baixa os arquivos do jogo sem o programa que abre.
 
-1. Na pasta Downloads, clique em `Derrote-um-Deus-Launcher.zip` com o botão direito e escolha **Extrair Tudo**. Este passo é obrigatório.
+## Windows
+
+1. Baixe o launcher na tabela acima. Na pasta Downloads, clique em `Derrote-um-Deus-Launcher.zip` com o botão direito e escolha **Extrair Tudo**. Este passo é obrigatório.
 2. Guarde a pasta que apareceu onde quiser e abra **Derrote um Deus** dentro dela.
 3. Na primeira vez ele baixa o jogo, uns 53 MB. Espere aparecer *Jogo atualizado*.
 4. Clique em **Jogar**.
-
-Não use o botão verde *Code*: ele baixa os arquivos do jogo sem o launcher.
 
 ![Launcher do jogo](imagens/launcher.png)
 
@@ -46,7 +50,26 @@ Para tirar o jogo, apague a pasta do launcher e a pasta `%LOCALAPPDATA%\Derrote 
 
 **Já jogava pelo navegador, com o `Jogar.bat`?** Os heróis não passam sozinhos. No jogo antigo, em *Herdeiros*, use *Copiar código* em cada um. No jogo aberto pelo launcher, use *Importar código*.
 
-**Celular, Mac e Linux:** ainda não há versão.
+## Android
+
+1. No celular, toque em **[APK para Android](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus.apk)** e abra o arquivo baixado.
+2. O Android pede para permitir a instalação por este navegador, porque o jogo não vem da Play Store. Confira se você baixou por esta página, permita e toque em **Instalar**.
+3. Jogue com o celular deitado. Os botões aparecem na tela, e controle Bluetooth também funciona. O botão voltar pausa.
+
+Esta é a primeira versão para Android: se algo der errado no seu aparelho, conte em *Issues*. O jogo abre sem internet. Versão nova baixa sozinha no Wi-Fi e entra quando você fecha e abre o jogo de novo. Se o Play Protect acusar alguma coisa, não instale e avise em *Issues*.
+
+## Linux
+
+Você precisa do Python 3, que já vem em quase toda distribuição, e do Chrome, Chromium, Brave ou Edge. No terminal, na pasta do arquivo baixado:
+
+```
+tar xzf Derrote-um-Deus-Linux.tar.gz
+./derrote-um-deus
+```
+
+Deixe o terminal aberto enquanto joga; `Ctrl+C` fecha. Para pôr o jogo no menu de aplicativos, rode `./derrote-um-deus --atalho`. Ele se atualiza a cada abertura.
+
+**Mac e iPhone:** ainda não há versão.
 
 ## O que tem
 
@@ -103,21 +126,23 @@ No jogo, em *Extras*, *Comentários e bugs*, conte o que você fazia. Se preferi
 
 # Defeat a God
 
-A pillar holds up the sky, a god guards it, and your family wants his seat empty. A free top-down pixel art action game built around a single fight, for Windows, with keyboard and mouse or a gamepad, in English, Portuguese and Spanish.
+A pillar holds up the sky, a god guards it, and your family wants his seat empty. A free top-down pixel art action game built around a single fight, for Windows, Android and Linux, with keyboard and mouse, gamepad or touch, in English, Portuguese and Spanish.
 
 > **Warning:** this game has flashes, screen shake and flickering effects. If you are sensitive to light, choose reduced flashes in *Settings* before you fight. They get weaker, but not all of them go away.
 
-The game opens through its **launcher**, a small program that downloads the game and keeps it up to date. You need Windows 10 or 11 (64-bit), internet the first time and about 60 MB.
+**Download:** [Windows launcher](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Launcher.zip) (10 or 11) · [Android APK](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus.apk) (8 or newer) · [Linux launcher](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Linux.tar.gz) (Python 3 and Chrome or Chromium)
 
-### **[Download the launcher](https://github.com/DiamondDust01/derrube-um-deus/releases/latest/download/Derrote-um-Deus-Launcher.zip)** (under 1 MB)
+**Windows**
 
 1. In your Downloads folder, right-click `Derrote-um-Deus-Launcher.zip` and choose **Extract All**. This step is required.
 2. Open **Derrote um Deus** inside the new folder.
 3. The first time, it downloads the game (about 53 MB). Then click **Jogar / Play**.
 
-Don't use the green *Code* button: it downloads the game files without the launcher.
+**Android:** open the APK on your phone and allow the install; it is not on the Play Store. **Linux:** `tar xzf Derrote-um-Deus-Linux.tar.gz`, then `./derrote-um-deus`.
 
-**It didn't open?** If it asks you to extract the ZIP, you opened it from inside the ZIP: go back to step 1. If Windows says it *protected your PC*, that is because the program is new and has no paid digital signature: check that you got it from this page and, if you trust it, choose *More info*, then *Run anyway*. If your antivirus reports anything, do not turn it off: leave the file closed and open an issue. There is no phone, Mac or Linux version yet.
+Don't use the green *Code* button: it downloads the game files without the program that opens them.
+
+**It didn't open?** If it asks you to extract the ZIP, you opened it from inside the ZIP: go back to step 1. If Windows says it *protected your PC*, that is because the program is new and has no paid digital signature: check that you got it from this page and, if you trust it, choose *More info*, then *Run anyway*. If your antivirus reports anything, do not turn it off: leave the file closed and open an issue. There is no Mac or iPhone version yet.
 
 **Play with others:** everyone needs the same version. Rooms connect players directly, so **people in your room can see your IP address**. The leaderboard only receives a time if you send it, and then your hero's name, class, level, title and time become public. *Random match* in the menu looks for anyone else who is searching. *Extras*, *Feedback and bugs* sends only what you type, the game version and the language, already encrypted: only the author can open it.
 
