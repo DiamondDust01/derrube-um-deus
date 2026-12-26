@@ -9,7 +9,6 @@ Sem autorização por escrito do autor, não é permitido:
 - copiar, modificar, redistribuir, vender ou hospedar o jogo em outro endereço;
 - decifrar, descompilar ou traduzir o código, à mão ou com ferramentas automáticas e inteligência artificial;
 - converter o jogo, no todo ou em parte, para outra plataforma ou motor (Roblox, Unity, Godot e outros);
-- enviar imagem, som, modelo ou código do jogo para a loja ou a biblioteca de outra plataforma, mesmo recolorido, acelerado ou adaptado;
 - usar a arte, a música, os textos, os golpes ou os personagens em outro projeto.
 
 As músicas gravadas seguem os termos da ferramenta ou do autor de origem de cada uma.
@@ -24,8 +23,7 @@ Copyright (c) 2026 DiamondDust01, author of "Defeat a God" ("Derrote um Deus").
 
 You may play the game and share its official address. Without the author's written permission you may not copy, modify,
 redistribute, sell or rehost it; decrypt, decompile or translate its code, by hand or with automated or AI tools; convert it,
-in whole or in part, to another platform or engine (Roblox, Unity, Godot and others); upload its images, sounds, models or
-code to another platform's store or library, even recolored, sped up or adapted; or reuse its art, music, writing,
+in whole or in part, to another platform or engine (Roblox, Unity, Godot and others); or reuse its art, music, writing,
 attacks or characters in another project. The recorded songs follow the terms of the tool or author each one came from.
 
 ---
