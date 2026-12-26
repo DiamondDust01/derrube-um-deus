@@ -1,66 +1,66 @@
 {
- "v": "2026.12.26-4847",
+ "v": "2026.12.26-ddb0",
  "launcher": "1.1.0",
  "arquivos": {
   "index.html": {
-   "t": 1162475,
-   "h": "f3b899c5d259f6000f257b4c7842af3b0f23dcf88dc942d35e29ff3b61ce4fa1"
+   "t": 1254172,
+   "h": "e21e79b400bb5281f1aedbda6def9b76d0bffca76a435ecaf60cd732354b3552"
   },
   "menu.bin": {
    "t": 3879151,
-   "h": "98fb4f9bed33dd1c19dd47cb103e50519f34924b2379591c1f950e6cb13f872f"
+   "h": "d36ae5a331699ccfa620a52b146e2f27f3f341a1cd2720e215d799f09315817a"
   },
   "templo.bin": {
    "t": 4246530,
-   "h": "00e9ba1e4c9870b0d10c1af87fea9cb2b73586c27e5a627af1c46e3dd9c29a23"
+   "h": "cf5507894f2b80ac591f22a0e314e7795fb686563994a8649c81a7ac122e78ea"
   },
   "vulcao.bin": {
    "t": 4370664,
-   "h": "741d7289a07c29109bebf2b95421220f59c9c3ff0ecb3e243029adf237ed69e3"
+   "h": "1ae79be38d53c3321e75d56f6abd649087e9b6356ce297c7ce644b79c1900298"
   },
   "campo.bin": {
    "t": 4366902,
-   "h": "6ea6abf973a30665b8d95f5d90e7c30cb00609cb12ff0fe438f4df64a4437006"
+   "h": "30c096f769c8102e796634c25d40fcaaaf6c0b0d80d2520262d0975f260c9906"
   },
   "rubro.bin": {
    "t": 4369410,
-   "h": "2e4628ffba30b789bb9b07210ef521a8d45e9c4af67dd848065e3955dd16f12f"
+   "h": "fedf0018345efcc6799ae50b2a634eb6b41ea9517177da6b16c8545e409c44e1"
   },
   "ar.bin": {
    "t": 4279757,
-   "h": "721cc9eb448aaefe57ac60ba359910152160f35012cdfecf70f19387375843d3"
+   "h": "a87f808dde7a5848315c9801ee422c4fc755738ada1063318661f1fef47cb577"
   },
   "dec4dence.bin": {
    "t": 4307343,
-   "h": "7d2897dabf857f1beaeaf0ce25ee6341795cde63c2a7c07e956a8bd93fea1bdd"
+   "h": "cc149a5b741099c9a2f1962c80549d26dbd926c235308efcbc9338cab9bbdb65"
   },
   "areias.bin": {
    "t": 4270353,
-   "h": "eed164fb2e3ba3ef8ce9b5c83b2cfeff50c232911e3e099a538c7de97b3570ac"
+   "h": "d93ee9e59de29f191ddc7a126ab7830a908d37727e38ba90d9dfb856d8d71e82"
   },
   "asfalto.bin": {
    "t": 4314239,
-   "h": "552acb44a2451bef5965f74a5071e3fbf7306afa11b3c36401528260acbe429a"
+   "h": "d04d8f5c04ad38c3fa6c3984806e2f6b6c40d2e9705b51047845bbf23fd10a7a"
   },
   "pressao.bin": {
    "t": 4289788,
-   "h": "e5940b4f7bcfacaa1df9c8a1446c92a2c2bc26fa50995b8fe9ddd8086cddba4f"
+   "h": "a4bf3b2871d23113554632e6bad7933fb9ba1e3b0e7bdc620c50b998b58530d4"
   },
   "queda.bin": {
    "t": 4287908,
-   "h": "25eea3e44c4690dbf7050e7e68a4e4675b76917df7ff34b4dca2f6facfb911df"
+   "h": "d312df2234637686a336a96a17b5a31f452eca8ccd2204dd586e7557a4b47d32"
   },
   "cena.bin": {
-   "t": 2528603,
-   "h": "f9664a3e4bf011786f6b04c2a32612cffaad2f619ed6d09ba21c1406582b3c89"
+   "t": 3621267,
+   "h": "7540d8f8e23fbba71636bf06316da4fb6a46acb2b5bf7cd2be3c0f74e721735c"
   },
   "devlog.bin": {
    "t": 1276334,
-   "h": "3613de67c45966e6312da66f5826e275ad00f8ac13319cdce0bbf4ebe0dab070"
+   "h": "5868a8190407138c452bb4a10ac3a87ba2c791fe8c1d8a8ee98fdc95d7eade15"
   },
   "LICENCA.md": {
-   "t": 2750,
-   "h": "cf5f3472e1b02ac5cd7e9a34ab1f98fdde2d81f4c8f722e8ad15e4a563f6733a"
+   "t": 3006,
+   "h": "00f35bd2669abb73d7f2c10da8d4205cce07954527f887b9d662cf8c6501f26d"
   }
  }
 }
