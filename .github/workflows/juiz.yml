@@ -26,7 +26,7 @@ jobs:
           CHAVE_DO_JUIZ: ${{ secrets.CHAVE_DO_JUIZ }}
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
-          git add banidos.json placar.json juiz/casos.json comentarios
+          git add banidos.json placar.json verificados.json juiz/casos.json comentarios
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Juiz: lista atualizada"
           git pull --rebase
